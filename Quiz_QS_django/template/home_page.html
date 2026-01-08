@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduQuiz — Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .accent { background: linear-gradient(90deg,#06b6d4,#10b981); }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-900 text-white flex flex-col">
+
+  <!-- NAVBAR -->
+  <header class="py-4 border-b border-gray-700 bg-gray-800/80 backdrop-blur">
+    <div class="max-w-6xl mx-auto flex justify-between items-center px-4">
+      <h1 class="text-2xl font-bold text-teal-400">EduQuestion</h1>
+      <nav class="space-x-6">
+        <a href="#home" class="hover:text-teal-300">Home</a>
+        <a href="#about" class="hover:text-teal-300">About</a>
+        <a href="#features" class="hover:text-teal-300">Features</a>
+        <a href="#contact" class="hover:text-teal-300">Contact</a>
+        <a href="login.html" class="px-4 py-2 border border-teal-400 rounded hover:bg-teal-400 hover:text-gray-900">Login</a>
+        <a href="register.html" class="px-4 py-2 bg-teal-400 text-gray-900 rounded hover:bg-teal-300">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="flex flex-col md:flex-row justify-between items-center max-w-6xl mx-auto py-16 px-4 flex-grow">
+    <div class="max-w-lg">
+      <h2 class="text-4xl font-bold mb-4">Empower Learning with Interactive Quizzes</h2>
+      <p class="text-gray-300 mb-6">EduQuiz connects teachers and students for a modern academic experience. Teachers create quizzes, students participate, and everyone grows through learning analytics.</p>
+      <div class="space-x-4">
+        <a href="teacher-dashboard.html" class="px-5 py-3 bg-teal-400 text-gray-900 font-medium rounded-md">Teacher Portal</a>
+        <a href="student-dashboard.html" class="px-5 py-3 border border-teal-400 rounded-md hover:bg-teal-400 hover:text-gray-900">Student Portal</a>
+      </div>
+    </div>
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="quiz" class="w-72 mt-10 md:mt-0 animate-pulse" />
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="py-16 bg-gray-800">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <h3 class="text-3xl font-semibold mb-8">Why Choose EduQuiz?</h3>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-6 bg-gray-900 rounded-lg border border-gray-700">
+          <h4 class="text-xl font-bold mb-2 text-teal-400">Easy Quiz Creation</h4>
+          <p class="text-gray-300">Teachers can add multiple choice or short answer questions easily with categories and time limits.</p>
+        </div>
+        <div class="p-6 bg-gray-900 rounded-lg border border-gray-700">
+          <h4 class="text-xl font-bold mb-2 text-teal-400">Instant Results</h4>
+          <p class="text-gray-300">Students get instant grades and feedback right after submission.</p>
+        </div>
+        <div class="p-6 bg-gray-900 rounded-lg border border-gray-700">
+          <h4 class="text-xl font-bold mb-2 text-teal-400">Progress Tracking</h4>
+          <p class="text-gray-300">Teachers and students can view performance analytics and leaderboard results.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+<footer class="bg-[#0a1b36] text-gray-300 py-12">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+
+    <!-- CONTACT INFO -->
+    <div>
+      <h3 class="text-xl font-semibold mb-4 text-white">Contact</h3>
+      <p class="mb-3 leading-relaxed">
+        Institute of Information Technology<br>
+        Dhaka University Campus, Dhaka-1000.
+      </p>
+      <p class="flex items-center gap-2 mb-2">
+        <i class="fas fa-envelope text-teal-400"></i>
+        <a href="mailto:iit@du.ac.bd" class="hover:text-teal-300">iit@du.ac.bd</a>
+      </p>
+      <p class="flex items-center gap-2 mb-6">
+        <i class="fas fa-phone text-teal-400"></i>
+        +88 09666 911 463 (Ext)
+      </p>
+
+      <h4 class="text-lg font-semibold mb-3 text-white">Follow Us On</h4>
+      <div class="flex items-center space-x-5 text-2xl">
+        <a href="https://www.facebook.com/" target="_blank" class="hover:text-blue-500" aria-label="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://twitter.com/" target="_blank" class="hover:text-sky-400" aria-label="Twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+        <a href="https://www.linkedin.com/" target="_blank" class="hover:text-blue-400" aria-label="LinkedIn">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://www.youtube.com/" target="_blank" class="hover:text-red-500" aria-label="YouTube">
+          <i class="fab fa-youtube"></i>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- OTHER LINKS -->
+    <div>
+      <h3 class="text-xl font-semibold mb-4 text-white">Other Links</h3>
+      <ul class="space-y-3">
+        <li class="flex items-center gap-2">
+          <span class="text-teal-400">›</span>
+          <a href="#" class="hover:text-teal-300">Career</a>
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="text-teal-400">›</span>
+          <a href="#" class="hover:text-teal-300">Webmail</a>
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="text-teal-400">›</span>
+          <a href="#" class="hover:text-teal-300">Website</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- MAP -->
+    <div>
+      <h3 class="text-xl font-semibold mb-4 text-white">Find us on Map</h3>
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.650671403986!2d90.40194417471492!3d23.727605789015704!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b891e3eeb0c3%3A0x5d44b5d10debc850!2sInstitute%20of%20Information%20Technology%2C%20University%20of%20Dhaka!5e0!3m2!1sen!2sbd!4v1696856875049!5m2!1sen!2sbd"
+        width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+
+  <div class="border-t border-gray-600 mt-10 pt-6 text-center text-sm text-gray-400">
+    <p>© <span id="year"></span> EduQuiz | Developed as an Academic Project</p>
+  </div>
+</footer>
+
+<!-- Font Awesome -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

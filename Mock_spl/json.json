@@ -1,0 +1,228 @@
+{
+  "users": [
+    {
+      "user_id": 1,
+      "coaching_center_id": null,
+      "email": "admin@platform.com",
+      "phone": "01700000001",
+      "password_hash": "hashed_password",
+      "role": "super_admin",
+      "access_type": "paid",
+      "status": "active",
+      "created_at": "2025-01-01T10:00:00",
+      "updated_at": "2025-01-01T10:00:00"
+    },
+    {
+      "user_id": 2,
+      "coaching_center_id": 1,
+      "email": "student1@gmail.com",
+      "phone": "01700000002",
+      "password_hash": "hashed_password",
+      "role": "student",
+      "access_type": "paid",
+      "status": "active",
+      "created_at": "2025-01-05T12:00:00",
+      "updated_at": "2025-01-05T12:00:00"
+    }
+  ],
+
+  "user_profiles": [
+    {
+      "profile_id": 1,
+      "user_id": 2,
+      "name": "Rahim Ahmed",
+      "gender": "Male",
+      "date_of_birth": "2006-05-10",
+      "address": "Dhaka, Bangladesh",
+      "profile_image": "rahim.jpg",
+      "bio": "Science student",
+      "updated_at": "2025-01-05T12:30:00"
+    }
+  ],
+
+  "students": [
+    {
+      "student_id": 1,
+      "user_id": 2,
+      "class": "HSC",
+      "group_name": "Science",
+      "roll_number": "SCI-101",
+      "guardian_name": "Karim Ahmed",
+      "guardian_phone": "01800000001"
+    }
+  ],
+
+  "teachers": [
+    {
+      "teacher_id": 1,
+      "user_id": 3,
+      "subject_specialization": "Physics",
+      "salary": 35000.00,
+      "joining_date": "2024-08-01",
+      "experience": 5,
+      "status": "full_time"
+    }
+  ],
+
+  "staff": [
+    {
+      "staff_id": 1,
+      "user_id": 4,
+      "designation": "manager",
+      "belongs_to": "center",
+      "special_permissions": ["approve_exam", "manage_teachers"],
+      "joining_date": "2024-09-01"
+    }
+  ],
+
+  "coaching_centers": [
+    {
+      "coaching_center_id": 1,
+      "user_id": 1,
+      "center_name": "Bright Future Coaching",
+      "location": "Dhaka",
+      "contact_number": "01900000001",
+      "email": "contact@brightfuture.com",
+      "established_date": "2023-01-01",
+      "status": "active"
+    }
+  ],
+
+  "subscription_payments": [
+    {
+      "payment_id": 1,
+      "coaching_center_id": 1,
+      "user_id": 1,
+      "amount": 5000.00,
+      "payment_for": "monthly_subscription",
+      "payment_method": "bkash",
+      "transaction_id": "TXN12345",
+      "status": "success",
+      "paid_at": "2025-01-02T11:00:00"
+    }
+  ],
+
+  "program_categories": [
+    {
+      "category_id": 1,
+      "coaching_center_id": 1,
+      "category_name": "HSC Science",
+      "description": "Science preparation",
+      "created_at": "2025-01-03T10:00:00"
+    }
+  ],
+
+  "courses": [
+    {
+      "course_id": 1,
+      "coaching_center_id": 1,
+      "category_id": 1,
+      "course_title": "HSC Physics Full Course",
+      "description": "Complete Physics syllabus",
+      "duration": "6 months",
+      "fee": 12000.00,
+      "created_at": "2025-01-03T10:30:00"
+    }
+  ],
+
+  "subjects": [
+    {
+      "subject_id": 1,
+      "course_id": 1,
+      "subject_name": "Physics 1st Paper",
+      "subject_code": "PHY101"
+    }
+  ],
+
+  "batches": [
+    {
+      "batch_id": 1,
+      "coaching_center_id": 1,
+      "course_id": 1,
+      "batch_name": "Batch A",
+      "batch_code": "BATCH-A-2025",
+      "start_date": "2025-02-01",
+      "end_date": "2025-07-31",
+      "batch_type": "regular",
+      "class_shift": "evening",
+      "max_students": 40,
+      "current_students": 1,
+      "status": "running",
+      "created_at": "2025-01-10T10:00:00"
+    }
+  ],
+
+  "enrollments": [
+    {
+      "enrollment_id": 1,
+      "student_id": 1,
+      "course_id": 1,
+      "enrollment_date": "2025-02-01",
+      "status": "active"
+    }
+  ],
+
+  "materials": [
+    {
+      "material_id": 1,
+      "subject_id": 1,
+      "title": "Chapter 1 Notes",
+      "file_type": "pdf",
+      "file_path": "/materials/ch1.pdf",
+      "uploaded_by": 3,
+      "uploaded_at": "2025-02-05T12:00:00"
+    }
+  ],
+
+  "question_bank": [
+    {
+      "question_id": 1,
+      "subject_id": 1,
+      "course_id": 1,
+      "question_text": "What is Newton’s First Law?",
+      "question_type": "descriptive",
+      "difficulty": "easy",
+      "expected_answer": "Law of inertia",
+      "max_marks": 5,
+      "created_by": 3,
+      "source": "manual",
+      "created_at": "2025-02-10T10:00:00"
+    }
+  ],
+
+  "exam_schedule": [
+    {
+      "exam_id": 1,
+      "batch_id": 1,
+      "title": "Monthly Test 1",
+      "exam_type": "written",
+      "exam_date": "2025-03-01",
+      "duration_minutes": 60,
+      "total_marks": 50
+    }
+  ],
+
+  "results_summary": [
+    {
+      "result_id": 1,
+      "exam_id": 1,
+      "student_id": 1,
+      "total_marks": 42,
+      "percentage": 84.0,
+      "grade": "A",
+      "result_status": "pass",
+      "published_at": "2025-03-02T18:00:00"
+    }
+  ],
+
+  "notifications": [
+    {
+      "notification_id": 1,
+      "user_id": 2,
+      "message": "Your exam result has been published",
+      "type": "exam",
+      "status": "unread",
+      "created_at": "2025-03-02T18:05:00"
+    }
+  ]
+}

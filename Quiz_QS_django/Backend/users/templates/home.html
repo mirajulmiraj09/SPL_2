@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduQuestion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    .glass { backdrop-filter: blur(16px); background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); }
+    .accent { background: linear-gradient(135deg, #06b6d4, #10b981); }
+    .slide { transition: transform 0.6s ease; }
+    .float { animation: float 6s ease-in-out infinite; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+    .pulse-glow { animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(20,184,166,0.7); } 70% { box-shadow: 0 0 0 20px rgba(20,184,166,0); } }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-teal-900 to-indigo-900 text-white min-h-screen flex flex-col">
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 w-full z-50 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+      <h1 class="text-2xl font-bold bg-clip-text text-transparent accent">EduQuestion</h1>
+      <nav class="hidden md:flex space-x-8">
+        <a href="#home" class="hover:text-teal-300 transition">Home</a>
+        <a href="#ai" class="hover:text-teal-300 transition">Generator Question</a>
+        <a href="#slides" class="hover:text-teal-300 transition">Slide Notes</a>
+        <a href="#quiz" class="hover:text-teal-300 transition">Live Quiz</a>
+      </nav>
+      <div class="flex space-x-3">
+        <a href="{% url 'sign-in' %}" class="px-5 py-2 border border-teal-400 rounded-full hover:bg-teal-400 hover:text-gray-900 transition font-medium">Login</a>
+        <a href="{% url 'sign-up' %}" class="px-5 py-2 bg-teal-400 text-gray-900 rounded-full hover:bg-teal-300 transition font-medium">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="pt-24 pb-16 flex flex-col items-center justify-center text-center px-6">
+    <div class="max-w-5xl">
+      <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+        <span class="bg-clip-text text-transparent accent">Create. Teach. Learn.</span>
+      </h1>
+      <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto">
+        Question,quiz & slide generator from any material
+      </p>
+
+      <!-- Floating AI Brain -->
+      <div class="float pulse-glow w-32 h-32 mx-auto mb-10 bg-gradient-to-br from-teal-400 to-cyan-600 rounded-full flex items-center justify-center shadow-2xl">
+        <i class="fas fa-brain text-5xl text-white"></i>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-6 justify-center">
+        <a href="#ai" class="px-8 py-4 bg-teal-400 text-gray-900 font-bold rounded-full shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition flex items-center justify-center space-x-2">
+          <i class="fas fa-robot"></i> <span>Generate Questions</span>
+        </a>
+        <a href="#slides" class="px-8 py-4 bg-white/10 backdrop-blur border border-white/30 text-white font-bold rounded-full shadow-xl hover:bg-white/20 transform hover:-translate-y-1 transition flex items-center justify-center space-x-2">
+          <i class="fas fa-file-powerpoint"></i> <span>Make Slides</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI QUESTION GENERATOR -->
+  <section id="ai" class="py-20 bg-gradient-to-b from-transparent to-teal-900/50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">Question Maker</h2>
+        <p class="text-lg text-gray-300">Upload notes or type a topic — get MCQs, True/False, Short Answers instantly.</p>
+      </div>
+
+      <div class="glass rounded-3xl p-8 md:p-12 max-w-4xl mx-auto shadow-2xl">
+        <div class="grid md:grid-cols-2 gap-6 mb-8">
+          <div>
+            <label class="block text-sm font-semibold mb-2">Topic or Paste Notes</label>
+            <textarea id="ai-input" rows="5" class="w-full p-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:ring-2 focus:ring-teal-400 focus:outline-none" placeholder="e.g. Cell Division, World War II, Python Loops..."></textarea>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-2">Question Type</label>
+              <select class="w-full p-3 bg-white/10 border border-white/20 rounded-xl focus:ring-2 focus:ring-teal-400">
+                <option>Multiple Choice</option>
+                <option>True / False</option>
+                <option>Short Answer</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-2">Difficulty</label>
+              <select class="w-full p-3 bg-white/10 border border-white/20 rounded-xl focus:ring-2 focus:ring-teal-400">
+                <option>Easy</option>
+                <option>Medium</option>
+                <option>Hard</option>
+              </select>
+            </div>
+            <button onclick="generateQuestions()" class="w-full py-3 bg-teal-400 text-gray-900 font-bold rounded-xl hover:bg-teal-300 transition transform hover:scale-105">
+              Generate Questions
+            </button>
+          </div>
+        </div>
+
+        <!-- Generated Questions -->
+        <div id="ai-output" class="hidden space-y-4 mt-8">
+          <div class="bg-white/10 p-5 rounded-xl border border-teal-400/50">
+            <p class="font-semibold text-teal-300">Q1. What is the powerhouse of the cell?</p>
+            <ul class="mt-2 space-y-1 text-sm">
+              <li>A) Nucleus</li>
+              <li>B) Mitochondria</li>
+              <li>C) Ribosome</li>
+              <li>D) Golgi Apparatus</li>
+            </ul>
+            <p class="text-xs text-teal-200 mt-2">Answer: B) Mitochondria</p>
+          </div>
+          <div class="bg-white/10 p-5 rounded-xl border border-teal-400/50">
+            <p class="font-semibold text-teal-300">Q2. True or False: Photosynthesis requires sunlight.</p>
+            <p class="text-xs text-teal-200 mt-2">Answer: True</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE NOTES FROM MATERIAL -->
+  <section id="slides" class="py-20">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Turn Notes into Slides</h2>
+      <p class="text-lg text-gray-300 mb-12">Upload PDF or text — get beautiful, animated presentation slides.</p>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Slide 1 -->
+        <div class="glass rounded-2xl p-6 slide hover:scale-105 transition">
+          <div class="h-40 bg-gradient-to-br from-teal-500 to-cyan-600 rounded-xl mb-4 flex items-center justify-center">
+            <i class="fas fa-lightbulb text-5xl text-white"></i>
+          </div>
+          <h3 class="font-bold text-lg">Key Concepts</h3>
+          <p class="text-sm text-gray-300">extracts main ideas</p>
+        </div>
+        <!-- Slide 2 -->
+        <div class="glass rounded-2xl p-6 slide hover:scale-105 transition">
+          <div class="h-40 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl mb-4 flex items-center justify-center">
+            <i class="fas fa-image text-5xl text-white"></i>
+          </div>
+          <h3 class="font-bold text-lg">Auto Images</h3>
+          <p class="text-sm text-gray-300">Relevant visuals added</p>
+        </div>
+        <!-- Slide 3 -->
+        <div class="glass rounded-2xl p-6 slide hover:scale-105 transition">
+          <div class="h-40 bg-gradient-to-br from-pink-500 to-rose-600 rounded-xl mb-4 flex items-center justify-center">
+            <i class="fas fa-download text-5xl text-white"></i>
+          </div>
+          <h3 class="font-bold text-lg">Download PPT</h3>
+          <p class="text-sm text-gray-300">Ready in 1 click</p>
+        </div>
+      </div>
+
+      <button class="mt-12 px-8 py-4 bg-teal-400 text-gray-900 font-bold rounded-full hover:bg-teal-300 transition transform hover:scale-105">
+        Try Slide Maker
+      </button>
+    </div>
+  </section>
+
+  <!-- LIVE QUIZ PREVIEW -->
+  <section id="quiz" class="py-20 bg-gradient-to-t from-teal-900/50 to-transparent">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Launch Live Quizzes</h2>
+      <p class="text-lg text-gray-300 mb-12">Students join with a code. Real-time results. Instant feedback.</p>
+
+      <div class="glass rounded-3xl p-10 max-w-3xl mx-auto shadow-2xl">
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <h3 class="text-2xl font-bold">Physics Quiz #12</h3>
+            <p class="text-teal-300">Mechanics & Motion</p>
+          </div>
+          <div class="text-right">
+            <p class="text-3xl font-bold text-teal-400">24</p>
+            <p class="text-sm">Students Online</p>
+          </div>
+        </div>
+        <div class="bg-white/10 h-3 rounded-full overflow-hidden mb-4">
+          <div class="h-full accent w-3/4"></div>
+        </div>
+        <p class="text-sm text-gray-300">75% answered • 2 mins left</p>
+        <button class="mt-6 px-8 py-3 bg-teal-400 text-gray-900 font-bold rounded-full hover:bg-teal-300 transition">
+          View Live Dashboard
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#0a1b36] text-gray-300 py-12 mt-20">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+      <div>
+        <h3 class="text-xl font-semibold mb-4 text-white">Contact</h3>
+        <p class="mb-3 leading-relaxed">
+          Institute of Information Technology<br>
+          Dhaka University Campus, Dhaka-1000.
+        </p>
+        <p class="flex items-center gap-2 mb-2">
+          <i class="fas fa-envelope text-teal-400"></i>
+          <a href="mailto:iit@du.ac.bd" class="hover:text-teal-300">iit@du.ac.bd</a>
+        </p>
+        <p class="flex items-center gap-2 mb-6">
+          <i class="fas fa-phone text-teal-400"></i>
+          +88 09666 911 463 (Ext)
+        </p>
+        <h4 class="text-lg font-semibold mb-3 text-white">Follow Us</h4>
+        <div class="flex space-x-5 text-2xl">
+          <a href="#" class="hover:text-blue-500"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="hover:text-sky-400"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="hover:text-blue-400"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="hover:text-red-500"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-xl font-semibold mb-4 text-white">Quick Links</h3>
+        <ul class="space-y-3">
+          <li class="flex items-center gap-2"><span class="text-teal-400">›</span> <a href="#" class="hover:text-teal-300">AI Generator</a></li>
+          <li class="flex items-center gap-2"><span class="text-teal-400">›</span> <a href="#" class="hover:text-teal-300">Slide Maker</a></li>
+          <li class="flex items-center gap-2"><span class="text-teal-400">›</span> <a href="#" class="hover:text-teal-300">Live Quiz</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xl font-semibold mb-4 text-white">Find Us</h3>
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.650671403986!2d90.40194417471492!3d23.727605789015704!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b891e3eeb0c3%3A0x5d44b5d10debc850!2sInstitute%20of%20Information%20Technology%2C%20University%20of%20Dhaka!5e0!3m2!1sen!2sbd!4v1696856875049!5m2!1sen!2sbd"
+          width="100%" height="180" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-600 mt-10 pt-6 text-center text-sm text-gray-400">
+      <p>© <span id="year"></span> EduQuiz | AI-Powered Academic Tool</p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    // Update Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mock AI Question Generator
+    function generateQuestions() {
+      const input = document.getElementById('ai-input').value.trim();
+      const output = document.getElementById('ai-output');
+
+      if (!input) {
+        alert('Please enter a topic or paste notes!');
+        return;
+      }
+
+      output.classList.remove('hidden');
+      output.innerHTML = `
+        <div class="bg-white/10 p-5 rounded-xl border border-teal-400/50 animate-fadeIn">
+          <p class="font-semibold text-teal-300">Q1. What is the main process described in your notes?</p>
+          <ul class="mt-2 space-y-1 text-sm">
+            <li>A) Option from text</li>
+            <li>B) ${input.split(' ')[0]} process</li>
+            <li>C) Another concept</li>
+            <li>D) Final option</li>
+          </ul>
+          <p class="text-xs text-teal-200 mt-2">Answer: B</p>
+        </div>
+        <div class="bg-white/10 p-5 rounded-xl border border-teal-400/50 animate-fadeIn delay-200">
+          <p class="font-semibold text-teal-300">Q2. True or False: The topic involves energy transfer.</p>
+          <p class="text-xs text-teal-200 mt-2">Answer: True</p>
+        </div>
+      `;
+
+      // Add fade-in animation
+      output.querySelectorAll('div').forEach((el, i) => {
+        el.style.animation = `fadeIn 0.6s ease forwards ${i * 0.2}s`;
+        el.style.opacity = 0;
+      });
+    }
+
+    // Add to global CSS if not in <style>
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    `;
+    document.head.appendChild(style);
+  </script>
+
+</body>
+</html>
