@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "batches",
     "teaching",
     "llm"
+
 ]
 
 AUTH_USER_MODEL = "accounts.User"

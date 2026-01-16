@@ -16,4 +16,9 @@ urlpatterns = [
     path("",include("batches.urls")),
     path("",include("teaching.urls")),
     path("llm/",include("llm.urls")),
+    # path("study-materials/",include("study_materials.urls")),
+    # path("results/",include("results.urls")),
+    # path("exam-questions/",include("exam_question.urls")),
+    # path("notifications/",include("notification.urls")),
+
 ]
